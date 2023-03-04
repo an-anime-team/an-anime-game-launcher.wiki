@@ -17,6 +17,9 @@ This is the documentation page for the launcher. If the you have any questions o
 <li>
 <a href="wiki/Troubleshooting">Troubleshooting</a>
 </li>
+<li>
+<a href="wiki/Manual-patching">Manual patching</a>
+</li>
 </ul>
 
 <p style="text-align:center;"> Wiki written by <a href="https://github.com/caemdev">Caem</a> </p>
