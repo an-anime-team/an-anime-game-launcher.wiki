@@ -20,3 +20,7 @@ Patches are not universal for every game version and need to be updated with eve
 ## Do I have to hide my UID?
 
 It is advised to not public post your UID in the context of running the game on Linux. If you publicly share your UID it will be more likely for you to get hit if or when a certain company decides to take action.
+
+## Why do we call the game 'An anime game' and not by the actual name
+
+For the sake of anonymity. We don't want the developers to know because they might or might not like the existence of this and as such we also ask you to avoid the usage of the name of the game or the company directly in public channels in the context of the launcher or running the game on Linux.
