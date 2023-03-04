@@ -20,6 +20,12 @@ This is the documentation page for the launcher. If the you have any questions o
 <li>
 <a href="wiki/Manual-patching">Manual patching</a>
 </li>
+<li>
+<a href="wiki/Additional-configuration">Additional configuration</a>
+</li>
+<li>
+<a href="wiki/Contributing">Contributing</a>
+</li>
 </ul>
 
 <p style="text-align:center;"> Wiki written by <a href="https://github.com/caemdev">Caem</a> </p>
