@@ -22,6 +22,4 @@ This is the documentation page for the launcher. If the you have any questions o
 </li>
 </ul>
 
-testing to see if it's just a FFA
-
 <p style="text-align:center;"> Wiki written by <a href="https://github.com/caemdev">Caem</a> </p>
