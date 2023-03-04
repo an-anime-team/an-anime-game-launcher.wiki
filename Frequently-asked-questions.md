@@ -5,7 +5,7 @@ This is a technically a violation of the terms of service of the game, however t
 > Q: Can I get banned if I use this patch?  
 > A: Yes because this is a client modification. However, since the first patch in December 2020 no bans in relation to this patch were reported.
 
-https://notabug.org/Krock/dawn/src/master/FAQ.md
+[Patch FAQ](https://notabug.org/Krock/dawn/src/master/FAQ.md)
 
 We just want to play the game and as such we urge all players who use this patch to not violate any other terms of service of the game by means such as cheating as it will increase the chance of the company being the game taking action, please don't be selfish in this matter :)
 
