@@ -12,6 +12,9 @@ Lastly, you can install the launcher by running the following:
 ```
 flatpak install launcher.moe moe.launcher.an-anime-game-launcher
 ```
+
+Flatpak has additional configuration options <a href="https://github.com/an-anime-team/an-anime-game-launcher/wiki/Additional-configuration">which you can view here</a>
+
 ## <img src="https://archlinux.org/favicon.ico" width="23"> Arch Linux (AUR)
 ### Using an AUR helper
 You can install the launcher like any other AUR package using `yay` or other preferred AUR helpers.
