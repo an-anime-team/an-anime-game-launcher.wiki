@@ -114,7 +114,7 @@ For installation through the `nix` package manager on other distributions refer 
 ## <img src="https://lutris.net/static/favicon.ico" width="23"> Lutris
 First you will need to install Lutris if not already installed simply <a href="https://lutris.net/downloads">follow the instructions on lutris.net</a>
 
-Then you can install the launcher by <a href="lutris:genshin-impact-aagl" target="_blank">clicking here</a>
+Then you can install the launcher by [clicking here](https://aagl.launcher.moe/retolu.html)
 
 ## Any distribution (Executable)
 Grab the latest binary from the <a href="https://github.com/an-anime-team/an-anime-game-launcher/releases">Release page</a>.
