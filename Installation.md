@@ -24,7 +24,7 @@ yay -S an-anime-game-launcher-bin
 ### Without an AUR helper
 First you will have to clone the repository.
 ```
-git clone https://aur.archlinux.org/packages/an-anime-game-launcher-bin
+git clone https://aur.archlinux.org/an-anime-game-launcher-bin.git
 ```
 Then move in to the repository directory.
 ```
