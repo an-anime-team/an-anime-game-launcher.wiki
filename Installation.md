@@ -80,7 +80,7 @@ Note: Any missing dependencies not included in the base Arch repositories using 
 ## <img src="https://getfedora.org/favicon.ico" width="23"> Fedora (RPM)
 Users of Fedora Rawhide will have to add this repository
 ```
-sudo dnf config-manager --add-repo https://download.opensuse.org/repositories/home:Maroxy:AAT-Apps/Fedora_Rawhide/home:Maroxy:AAT-Apps.repo
+sudo dnf config-manager --add-repo https://download.opensuse.org/repositories/home:/Maroxy:/AAT-Apps/Fedora_Rawhide/home:Maroxy:AAT-Apps.repo
 ```
 Lastly, the launcher can be installed by running the following:
 ```
