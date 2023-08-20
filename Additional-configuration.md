@@ -17,7 +17,7 @@ flatpak override --filesystem=xdg-config/MangoHud:ro moe.launcher.an-anime-game-
 ### Gamescope
 You will have to install the Gamescope Flatpak extension using this command:
 ```
-flatpak install flathub com.valvesoftware.Steam.Utility.gamescope
+flatpak install flathub org.freedesktop.Platform.VulkanLayer.gamescope
 ```
 ### Discord RPC
 Discord RPC will only work with the Flatpak version of the application, to install it run:
