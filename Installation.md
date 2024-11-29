@@ -229,13 +229,9 @@ in
 
 For installation through the `nix` package manager on other distributions refer to the instructions in <a href="https://github.com/ezKEa/aagl-gtk-on-nix">this repository</a>.
 
-## <img src="https://www.shareicon.net/data/32x32/2015/09/16/101872_debian_512x512.png" width="23"> Debian/Ubuntu PPA
+## Gentoo
 
-```bash
-sudo add-apt-repository ppa:thundergemios10/an-anime-game-launcher
-sudo apt update
-sudo apt install an-anime-game-launcher
-```
+For instructions view <a href="https://github.com/an-anime-team/gentoo-ebuilds?tab=readme-ov-file#installation">the ebuild repo</a>
 
 ## Any distribution (Executable)
 
