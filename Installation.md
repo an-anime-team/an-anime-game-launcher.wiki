@@ -229,11 +229,13 @@ in
 
 For installation through the `nix` package manager on other distributions refer to the instructions in <a href="https://github.com/ezKEa/aagl-gtk-on-nix">this repository</a>.
 
-## <img src="https://lutris.net/static/favicon.ico" width="23"> Lutris
+## <img src="https://www.shareicon.net/data/32x32/2015/09/16/101872_debian_512x512.png" width="23"> Debian/Ubuntu PPA
 
-First you will need to install Lutris if not already installed simply <a href="https://lutris.net/downloads">follow the instructions on lutris.net</a>
-
-Then you can install the launcher by [clicking here](https://lutris.net/games/genshin-impact) and then scroll down till AAGL and click install.
+```bash
+sudo add-apt-repository ppa:thundergemios10/an-anime-game-launcher
+sudo apt update
+sudo apt install an-anime-game-launcher
+```
 
 ## Any distribution (Executable)
 
