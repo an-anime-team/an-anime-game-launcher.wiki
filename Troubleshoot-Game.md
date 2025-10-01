@@ -1,6 +1,5 @@
 Sorted by appearance from installation (top) to gameplay (bottom).
 
-
 ### List of problematic Wine versions
 
  * Wine 7.5+: Broken batch file execution; stuck with `find.exe`. See below

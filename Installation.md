@@ -17,7 +17,7 @@ flatpak remote-add --if-not-exists --user launcher.moe https://gol.launcher.moe/
 Then you would need to install the gnome platform:
 
 ```
-flatpak install org.gnome.Platform//45
+flatpak install org.gnome.Platform//47
 ```
 
 Lastly, you can install the launcher by running the following:
@@ -27,62 +27,6 @@ flatpak install launcher.moe moe.launcher.an-anime-game-launcher
 ```
 
 Flatpak has additional configuration options <a href="https://github.com/an-anime-team/an-anime-game-launcher/wiki/Additional-configuration">which you can view here</a>
-
-## <img src="https://github.com/an-anime-team/an-anime-game-launcher/assets/8841466/bdd5d2ff-3e7d-4e02-adb5-38a02c79792f" width="23"/> Any distribution (Distrobox)
-
-If you haven't done so already, install Distrobox with [the right method for your own distribution](https://github.com/89luca89/distrobox#installation), for example, on immutable editions of Fedora you would run:
-
-```
-rpm-ostree install distrobox
-```
-
-<sup>From here it's assumed you want to create an Arch container, but it will work with any of the other supported distributions down below,  
-so adjust the commands accordingly to the distribution you picked to use in the container</sup>
-
-(you may skip this step, but it will allow you to keep your home folder clean)  
-Then create a folder to store the home for your container:
-
-```
-mkdir -p "$HOME/.local/share/box-homes/arch"
-```
-
-Create a container with Distrobox:
-
-```
-distrobox create \
-	--name box-arch \
-	--home "$HOME/.local/share/box-homes/arch" \
-	--image docker.io/library/archlinux:latest
-```
-
-Enter the container and wait for it to complete the initialization, it may take a little while:
-
-```
-distrobox enter box-arch
-```
-
-After that follow the appropriate guide below for the distribution you installed as a container to install the launcher.  
-Then manually patch the game
-
-```
-cd "$HOME/.local/share/anime-game-launcher/anime game"
-sh "$HOME/.local/share/anime-game-launcher/patch/360/patch.sh"
-```
-
-Open a new terminal with your host shell and edit `/etc/hosts`:
-
-```
-sudo nano /etc/hosts
-```  
-
-paste the output of the `patch.sh` script within `-- Adding analytics servers` and `-- Failed` at the end of the file, it should look something like this:
-
-```
-# anime game logging servers (do not remove!)
-0.0.0.0 <some-domain>.<com>
-```
-
-Finally, from within the launcher, **disable the XLUA patch** option to be able to launch the game.
 
 ## <img src="https://archlinux.org/favicon.ico" width="23"> Arch Linux (AUR)
 
@@ -114,41 +58,7 @@ And build the package.
 makepkg -si
 ```
 
-Note: Any missing dependencies not included in the base Arch repositories using this method will have to be fetched and install from the AUR manually. 
-
-## <img src="https://getfedora.org/favicon.ico" width="23"> Fedora (RPM)
-
-Users of Fedora Rawhide will have to add this repository
-
-```
-sudo dnf config-manager --add-repo https://download.opensuse.org/repositories/home:/Maroxy:/AAT-Apps/Fedora_Rawhide/home:Maroxy:AAT-Apps.repo
-```
-
-Lastly, the launcher can be installed by running the following:
-
-```
-sudo dnf install an-anime-game-launcher
-```
-
-## <img src="https://opensuse.org/favicon.ico" width="23"> openSUSE Tumbleweed (RPM)
-
-First you will need to add the launcher repository by running the following.
-
-```
-sudo zypper ar -f https://download.opensuse.org/repositories/home:/Maroxy:/AAT-Apps/openSUSE_Tumbleweed aatrepo
-```
-
-Or for slowroll:
-
-```
-sudo zypper ar -f https://download.opensuse.org/repositories/home:/Maroxy:/AAT-Apps/openSUSE_Slowroll aatrepo
-```
-
-Then you can install the launcher with the following command:
-
-```
-sudo zypper install an-anime-game-launcher
-```
+Note: Any missing dependencies not included in the base Arch repositories using this method will have to be fetched and install from the AUR manually.
 
 ## <img src="https://gentoo.org/favicon.ico" width="23"> Gentoo Linux (Ebuild)
 
@@ -216,22 +126,40 @@ Then install the launcher by running:
 nixos-rebuild switch 
 ```
 
-Alternatively, you can install the launcher using <a href="https://github.com/nix-community/home-manager">home-manager</a> by adding the following to your `home.nix`.
-
+### Flakes
+Both the Cachix config and NixOS module are accessible via Flakes as well:
 ```nix
-let
-  aagl-gtk-on-nix = import (builtins.fetchTarball "https://github.com/ezKEa/aagl-gtk-on-nix/archive/main.tar.gz");
-in
 {
-  home.packages = [ aagl-gtk-on-nix.an-anime-game-launcher ];
+  inputs = {
+    # Other inputs
+    aagl.url = "github:ezKEa/aagl-gtk-on-nix";
+    # Or, if you follow Nixkgs release 25.05:
+    # aagl.url = "github:ezKEa/aagl-gtk-on-nix/release-25.05";
+    aagl.inputs.nixpkgs.follows = "nixpkgs"; # Name of nixpkgs input you want to use
+  };
+
+  outputs = { self, nixpkgs, aagl, ... }: {
+    nixosConfigurations.your-host = nixpkgs.lib.nixosSystem {
+      system = "x86_64-linux";
+      modules = [
+        # Your system modules
+        {
+          imports = [ aagl.nixosModules.default ];
+          nix.settings = aagl.nixConfig; # Set up Cachix
+          programs.anime-game-launcher.enable = true; # Adds launcher and /etc/hosts rules
+          programs.anime-games-launcher.enable = true;
+          programs.honkers-railway-launcher.enable = true;
+          programs.honkers-launcher.enable = true;
+          programs.wavey-launcher.enable = true;
+          programs.sleepy-launcher.enable = true;
+        }
+      ];
+    };
+  };
 }
 ```
 
 For installation through the `nix` package manager on other distributions refer to the instructions in <a href="https://github.com/ezKEa/aagl-gtk-on-nix">this repository</a>.
-
-## Gentoo
-
-For instructions view <a href="https://github.com/an-anime-team/gentoo-ebuilds?tab=readme-ov-file#installation">the ebuild repo</a>
 
 ## Any distribution (Executable)
 

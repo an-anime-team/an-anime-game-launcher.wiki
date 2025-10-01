@@ -1,26 +1,39 @@
-## Is this safe?
+## Importing game files
 
-This is a technically a violation of the terms of service of the game, however there have been no reported player bans so far.  
+After the initial launcher setup, you can point it to an already existing game install
+by editing the `config.json` file you can find in the launcher folder.
 
-> Q: Can I get banned if I use this patch?  
-> A: Yes because this is a client modification. However, since the first patch in December 2020 no bans in relation to this patch were reported.
+- Open the launcher folder from the three lines button in the top right
+- Close the launcher
+- Open the `config.json` file in a file editor
+- Change the game path to your already existing one
 
-[Patch FAQ](https://notabug.org/Krock/dawn/src/master/FAQ.md)
+Notice for **Flatpak users**: if the launcher does not find the game, make sure it has access to your folder using **Flatseal**.
 
-We just want to play the game and as such we urge all players who use this patch to not violate any other terms of service of the game by means such as cheating as it will increase the chance of the company being the game taking action, please don't be selfish in this matter :)
+An example for the `global` game files is:
 
-## How does this work?
+```
+"game": {
+    "path": {
+      "global": "/mnt/HDD/Games/Genshin",
+      ...
+    },
+    ...
+}
+```
 
-The game does not have any official support for Linux and does not run through wine due to the anti-cheat. However there is a [workaround patch](https://notabug.org/Krock/dawn) available which the launcher leverages to execute the game.
+Then finally, generate a `.version` file in the **game directory** so that the launcher can pick up the game, with the current version (e.g. 6.0.0):
+```
+cd /path/to/game/files
+printf '\x06\x00\x00' > .version
+```
 
-## Will this work with upcoming versions?
+## Failed to find game diff
 
-Patches are not universal for every game version and need to be updated with every game version. An unstable patch is usually available on release day but is not recommended for usage. If no issues are recorded the unstable patch will be marked as stable after a couple of days, at which point you can play the game pseudo safely.
+Refer to the `.version` example above.
 
-## Do I have to hide my UID?
+## Black screen on launch
 
-It is advised to not public post your UID in the context of running the game on Linux. If you publicly share your UID it will be more likely for you to get hit if or when a certain company decides to take action.
-
-## Why do we call the game 'An anime game' and not by the actual name
-
-For the sake of anonymity. We don't want the developers to know because they might or might not like the existence of this and as such we also ask you to avoid the usage of the name of the game or the company directly in public channels in the context of the launcher or running the game on Linux.
+That usually means that DXVK isn't installed or failed to install. Solutions are to either:
+- Update to latest launchers that include a DXVK check
+- Switching DXVK versions in components manually
