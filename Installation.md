@@ -17,7 +17,7 @@ flatpak remote-add --if-not-exists --user launcher.moe https://gol.launcher.moe/
 Then you would need to install the gnome platform:
 
 ```
-flatpak install org.gnome.Platform//47
+flatpak install org.gnome.Platform//49
 ```
 
 Lastly, you can install the launcher by running the following:
