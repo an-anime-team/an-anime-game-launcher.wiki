@@ -8,22 +8,10 @@ First you will have to open up a terminal and add the Flathub repository.
 flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
 ```
 
-The next step would be to add the launcher repository as well. Note: If you want to apply these changes outside of just your current user, remove the `--user` flag.
+then, you can install the launcher by running the following:
 
 ```
-flatpak remote-add --if-not-exists --user launcher.moe https://gol.launcher.moe/gol.launcher.moe.flatpakrepo
-```
-
-Then you would need to install the gnome platform:
-
-```
-flatpak install org.gnome.Platform//49
-```
-
-Lastly, you can install the launcher by running the following:
-
-```
-flatpak install launcher.moe moe.launcher.an-anime-game-launcher
+flatpak install moe.launcher.an-anime-game-launcher
 ```
 
 Flatpak has additional configuration options <a href="https://github.com/an-anime-team/an-anime-game-launcher/wiki/Additional-configuration">which you can view here</a>
