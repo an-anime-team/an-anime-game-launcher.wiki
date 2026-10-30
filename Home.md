@@ -1,6 +1,6 @@
 <table>
 <td>
-<img src="https://static.wikia.nocookie.net/gensin-impact/images/7/74/Icon_Emoji_066_Hu_Tao_Reciting_poetry.png/revision/latest?cb=20210906044059" width="300"></img>
+<img src="https://raw.githubusercontent.com/an-anime-team/an-anime-game-launcher/main/assets/images/icon.png" width="300"></img>
 </td>
 <td>
 This is the documentation page for the launcher. If the you have any questions or problems while following these instructions, feel free to consult the <a href="https://discord.gg/ck37X6UWBp">Discord server</a> where we have a dedicated support channel. Don't forget to consult the <a href="wiki/Frequently-asked-questions">FAQ</a> and the <a href="wiki/Troubleshooting">troubleshooting steps</a> first as to avoid repeat questions.
